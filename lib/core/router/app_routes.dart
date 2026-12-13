@@ -22,7 +22,6 @@ abstract final class AppRoutes {
 
   /// Routes requiring an authenticated customer session.
   static const Set<String> protectedPaths = {
-    checkout,
     profile,
     paymentMethods,
   };
