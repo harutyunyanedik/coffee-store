@@ -24,16 +24,17 @@ void main() {
       await configureDependencies(
         coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
+        splashMinimumDuration: const Duration(milliseconds: 50),
         autoInitializeSession: false,
       );
 
       await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
-      await tester.pumpAndSettle();
-      expect(find.text('00 · Splash'), findsOneWidget);
+      await tester.pump();
+      expect(find.text('Brewing your experience...'), findsOneWidget);
 
-      await sl<AppSessionCubit>().initialize();
+      await tester.pump(const Duration(milliseconds: 60));
       await tester.pumpAndSettle();
-      expect(find.text('01 · Home'), findsOneWidget);
+      expect(find.text('Nearby Branches'), findsOneWidget);
     });
 
     testWidgets('redirects to restriction modals when restricted',
@@ -45,7 +46,7 @@ void main() {
 
       await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
       await tester.pumpAndSettle();
-      expect(find.text('01 · Home'), findsOneWidget);
+      expect(find.text('Nearby Branches'), findsOneWidget);
 
       sl<AppSessionCubit>().setRestriction(AppStartupStatus.countryRestricted);
       await tester.pumpAndSettle();
@@ -77,7 +78,7 @@ void main() {
       // and subsequently allows visiting /profile.
       sl<AppSessionCubit>().markAuthenticated();
       await tester.pumpAndSettle();
-      expect(find.text('01 · Home'), findsOneWidget);
+      expect(find.text('Nearby Branches'), findsOneWidget);
 
       router.go(AppRoutes.profile);
       await tester.pumpAndSettle();
@@ -93,11 +94,11 @@ void main() {
 
       await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
       await tester.pumpAndSettle();
-      expect(find.text('01 · Home'), findsOneWidget);
+      expect(find.text('Nearby Branches'), findsOneWidget);
 
       await tester.tap(find.text('Menu'));
       await tester.pumpAndSettle();
-      expect(find.text('02 · Menu'), findsOneWidget);
+      expect(find.text('SELECT A CAFÉ · 4 BRANCHES'), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.qr_code_2_rounded));
       await tester.pumpAndSettle();
@@ -113,7 +114,7 @@ void main() {
 
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
-      expect(find.text('01 · Home'), findsOneWidget);
+      expect(find.text('Nearby Branches'), findsOneWidget);
     });
   });
 }

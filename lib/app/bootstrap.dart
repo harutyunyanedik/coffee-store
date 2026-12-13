@@ -10,6 +10,6 @@ import 'app_bloc_observer.dart';
 Future<void> bootstrap(PartnerConfig config) async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
-  await configureDependencies(config);
+  await configureDependencies(config, autoInitializeSession: false);
   runApp(CoffeeStoreApp(config: config));
 }

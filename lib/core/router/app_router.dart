@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/menu/presentation/pages/checkout_page.dart';
+import '../../features/menu/presentation/pages/menu_page.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
 import '../session/app_session_cubit.dart';
 import '../session/app_session_state.dart';
 import 'app_routes.dart';
@@ -22,23 +26,29 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutes.splash,
-          builder: (context, state) => const PlaceholderScreen(
-            title: '00 · Splash',
-            routePath: AppRoutes.splash,
+          pageBuilder: (context, state) => _fadeTransitionPage(
+            state: state,
+            child: const SplashPage(),
           ),
         ),
         GoRoute(
           path: AppRoutes.countryRestricted,
-          builder: (context, state) => const PlaceholderScreen(
-            title: 'R01 · Country Not Available',
-            routePath: AppRoutes.countryRestricted,
+          pageBuilder: (context, state) => _fadeTransitionPage(
+            state: state,
+            child: const PlaceholderScreen(
+              title: 'R01 · Country Not Available',
+              routePath: AppRoutes.countryRestricted,
+            ),
           ),
         ),
         GoRoute(
           path: AppRoutes.appUnavailable,
-          builder: (context, state) => const PlaceholderScreen(
-            title: 'R02 · App Not Available',
-            routePath: AppRoutes.appUnavailable,
+          pageBuilder: (context, state) => _fadeTransitionPage(
+            state: state,
+            child: const PlaceholderScreen(
+              title: 'R02 · App Not Available',
+              routePath: AppRoutes.appUnavailable,
+            ),
           ),
         ),
         GoRoute(
@@ -64,10 +74,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.checkout,
-          builder: (context, state) => const PlaceholderScreen(
-            title: '02E · Checkout',
-            routePath: AppRoutes.checkout,
-          ),
+          builder: (context, state) => const CheckoutPage(),
         ),
         GoRoute(
           path: AppRoutes.profile,
@@ -84,19 +91,17 @@ class AppRouter {
           ),
         ),
         StatefulShellRoute.indexedStack(
-          builder: (context, state, navigationShell) {
-            return AppShellScaffold(navigationShell: navigationShell);
-          },
+          pageBuilder: (context, state, navigationShell) => _fadeTransitionPage(
+            state: state,
+            child: AppShellScaffold(navigationShell: navigationShell),
+          ),
           branches: [
             StatefulShellBranch(
               navigatorKey: _homeKey,
               routes: [
                 GoRoute(
                   path: AppRoutes.home,
-                  builder: (context, state) => const PlaceholderScreen(
-                    title: '01 · Home',
-                    routePath: AppRoutes.home,
-                  ),
+                  builder: (context, state) => const HomePage(),
                 ),
               ],
             ),
@@ -105,10 +110,7 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.menu,
-                  builder: (context, state) => const PlaceholderScreen(
-                    title: '02 · Menu',
-                    routePath: AppRoutes.menu,
-                  ),
+                  builder: (context, state) => const MenuPage(),
                 ),
               ],
             ),
@@ -208,6 +210,27 @@ class AppRouter {
         }
         return null;
     }
+  }
+
+  static CustomTransitionPage<void> _fadeTransitionPage({
+    required GoRouterState state,
+    required Widget child,
+  }) {
+    return CustomTransitionPage<void>(
+      key: state.pageKey,
+      transitionDuration: const Duration(milliseconds: 200),
+      reverseTransitionDuration: const Duration(milliseconds: 200),
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOut,
+          ),
+          child: child,
+        );
+      },
+    );
   }
 
   void dispose() {

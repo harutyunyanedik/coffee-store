@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../features/splash/domain/entities/startup_check_result.dart';
 import '../../flavors/partner_config.dart';
 import '../network/token_storage.dart';
 import 'app_session_state.dart';
@@ -33,6 +34,24 @@ class AppSessionCubit extends Cubit<AppSessionState> {
         authStatus: hasToken ? AuthStatus.authenticated : AuthStatus.guest,
       ),
     );
+  }
+
+  /// Applies the completed startup check from [SplashCubit].
+  void applyStartupResult(StartupCheckResult result) {
+    switch (result) {
+      case StartupReady(:final isAuthenticated):
+        emit(
+          state.copyWith(
+            startupStatus: AppStartupStatus.ready,
+            authStatus:
+                isAuthenticated ? AuthStatus.authenticated : AuthStatus.guest,
+          ),
+        );
+      case StartupCountryRestricted():
+        emit(state.copyWith(startupStatus: AppStartupStatus.countryRestricted));
+      case StartupAppUnavailable():
+        emit(state.copyWith(startupStatus: AppStartupStatus.appUnavailable));
+    }
   }
 
   void setRestriction(AppStartupStatus status) {

@@ -26,8 +26,8 @@ void main() {
     await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
     await tester.pumpAndSettle();
 
-    expect(find.text('86 · Coffee 86'), findsOneWidget);
-    expect(find.text('01 · Home'), findsOneWidget);
+    expect(find.text('Coffee 86'), findsOneWidget);
+    expect(find.text('Nearby Branches'), findsOneWidget);
 
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.darkTheme, isNull);
@@ -46,8 +46,8 @@ void main() {
     await tester.pumpWidget(const CoffeeStoreApp(config: sportCafeConfig));
     await tester.pumpAndSettle();
 
-    expect(find.text('SC · Sport Cafe'), findsOneWidget);
-    expect(find.text('01 · Home'), findsOneWidget);
+    expect(find.text('Sport Cafe'), findsOneWidget);
+    expect(find.text('Our Location'), findsOneWidget);
 
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.darkTheme, isNull);
