@@ -11,7 +11,7 @@ abstract interface class TokenStorage {
   Future<void> clear();
 }
 
-/// Keychain / Keystore backed token storage namespaced per partner flavor.
+/// Keychain / Keystore backed token storage namespaced by app ID.
 class SecureTokenStorage implements TokenStorage {
   SecureTokenStorage({
     required String namespace,

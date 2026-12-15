@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import '../../flavors/partner_config.dart';
+import '../config/app_config.dart';
 import 'dio_error_mapper.dart';
 import 'interceptors/auth_refresh_interceptor.dart';
 import 'interceptors/logging_interceptor.dart';
@@ -155,10 +155,10 @@ class DioBundle {
   final Dio refreshDio;
 }
 
-/// Factory creating flavor-scoped [Dio] instances with the full interceptor chain.
+/// Factory creating app-scoped [Dio] instances with the full interceptor chain.
 abstract final class DioFactory {
   static DioBundle create({
-    required PartnerConfig config,
+    required AppConfig config,
     required TokenStorage tokenStorage,
     required String Function() localeProvider,
     required Future<void> Function() onSessionExpired,
@@ -172,7 +172,7 @@ abstract final class DioFactory {
     );
 
     final tenantInterceptor = TenantHeaderInterceptor(
-      partnerId: config.partnerId,
+      partnerId: config.appId,
       localeProvider: localeProvider,
     );
     final loggingInterceptor = RedactingLoggingInterceptor();

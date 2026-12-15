@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/di/service_locator.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../flavors/partner_config.dart';
 import '../cubit/splash_cubit.dart';
 import '../widgets/splash_brew_emblem.dart';
 import '../widgets/splash_pulse_dots.dart';
@@ -71,7 +71,7 @@ class _SplashViewState extends State<_SplashView>
 
   @override
   Widget build(BuildContext context) {
-    final config = sl<PartnerConfig>();
+    final config = sl<AppConfig>();
     final colors = context.colors;
     final textTheme = context.textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;

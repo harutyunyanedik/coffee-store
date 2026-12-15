@@ -3,11 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Builds partner-skinned typography using display and body font families.
+/// Builds Coffee Store typography using `Fraunces` (display) and
+/// `Plus Jakarta Sans` (body).
 abstract final class AppTypography {
+  static const String displayFontFamily = 'Fraunces';
+  static const String bodyFontFamily = 'Plus Jakarta Sans';
+
   static TextTheme buildTextTheme({
-    required String displayFontFamily,
-    required String bodyFontFamily,
+    String displayFontFamily = AppTypography.displayFontFamily,
+    String bodyFontFamily = AppTypography.bodyFontFamily,
     required AppColors colors,
   }) {
     TextStyle display(

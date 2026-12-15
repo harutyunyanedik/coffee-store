@@ -5,14 +5,18 @@ import 'package:coffee_store/core/router/app_router.dart';
 import 'package:coffee_store/core/router/app_routes.dart';
 import 'package:coffee_store/core/session/app_session_cubit.dart';
 import 'package:coffee_store/core/session/app_session_state.dart';
-import 'package:coffee_store/flavors/configs/coffee_86_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
   });
 
   tearDown(() async {
@@ -22,13 +26,12 @@ void main() {
   group('AppRouter reactive guards & 5-tab shell', () {
     testWidgets('redirects /splash -> /home after initialization', (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
         splashMinimumDuration: const Duration(milliseconds: 50),
         autoInitializeSession: false,
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pump();
       expect(find.text('Brewing your experience...'), findsOneWidget);
 
@@ -40,11 +43,10 @@ void main() {
     testWidgets('redirects to restriction modals when restricted',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pumpAndSettle();
       expect(find.text('Nearby Branches'), findsOneWidget);
 
@@ -60,11 +62,10 @@ void main() {
     testWidgets('guards protected routes for guests and allows authenticated',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pumpAndSettle();
 
       final router = sl<AppRouter>().router;
@@ -82,17 +83,16 @@ void main() {
 
       router.go(AppRoutes.profile);
       await tester.pumpAndSettle();
-      expect(find.text('05C · Profile Details'), findsOneWidget);
+      expect(find.text('Profile Details'), findsOneWidget);
     });
 
     testWidgets('navigates across all 5 bottom navigation branches',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pumpAndSettle();
       expect(find.text('Nearby Branches'), findsOneWidget);
 
@@ -100,9 +100,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('SELECT A CAFÉ · 4 BRANCHES'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.qr_code_2_rounded));
+      await tester.tap(find.byIcon(Icons.qr_code_2_rounded).first);
       await tester.pumpAndSettle();
-      expect(find.text('03 · My Bonus QR'), findsOneWidget);
+      expect(find.text('My Bonus QR'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.close_rounded));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Orders'));
       await tester.pumpAndSettle();
@@ -110,7 +113,7 @@ void main() {
 
       await tester.tap(find.text('More'));
       await tester.pumpAndSettle();
-      expect(find.text('05 · More'), findsOneWidget);
+      expect(find.text('Guest Account'), findsOneWidget);
 
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();

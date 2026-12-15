@@ -2,8 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/config/app_config.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../flavors/partner_config.dart';
 import '../../domain/entities/loyalty_summary.dart';
 import 'home_formatters.dart';
 
@@ -15,18 +16,19 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
     super.key,
   });
 
-  final PartnerConfig config;
+  final AppConfig config;
   final LoyaltySummary loyalty;
 
   static Future<void> show(
     BuildContext context, {
-    required PartnerConfig config,
+    required AppConfig config,
     required LoyaltySummary loyalty,
   }) {
     final colors = context.colors;
 
     return showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: colors.background.withValues(alpha: 0.68),
@@ -41,6 +43,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = context.textTheme;
+    final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final qrCardBackground = isDark ? colors.onSurface : colors.surface;
     final qrModuleColor = isDark ? colors.background : colors.onSurface;
@@ -108,7 +111,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Your Bonus QR',
+                              l10n.yourBonusQr,
                               style: textTheme.displaySmall?.copyWith(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
@@ -120,7 +123,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'Show to barista at checkout',
+                          l10n.showToBarista,
                           style: textTheme.bodySmall?.copyWith(
                             fontSize: 12.5,
                             color: colors.textSecondary,
@@ -220,7 +223,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${formatPoints(loyalty.points)} pts',
+                            l10n.pointsLabel(formatPoints(loyalty.points)),
                             style: textTheme.displaySmall?.copyWith(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
@@ -229,7 +232,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Available balance',
+                            l10n.availableBalance,
                             style: textTheme.bodySmall?.copyWith(
                               fontSize: 11,
                               color: colors.textSecondary,
@@ -253,7 +256,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              '${loyalty.cashbackPercent}% Cashback',
+                              l10n.cashbackBadge(loyalty.cashbackPercent),
                               style: textTheme.labelSmall?.copyWith(
                                 fontSize: 10.5,
                                 fontWeight: FontWeight.w600,
@@ -288,7 +291,7 @@ class LoyaltyQrBottomSheet extends StatelessWidget {
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
-                        'Screen brightness boosted · Refreshes every 60s',
+                        l10n.qrBrightnessHint,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.bodySmall?.copyWith(
                           fontSize: 11,

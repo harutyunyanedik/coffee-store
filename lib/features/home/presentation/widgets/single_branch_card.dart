@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/branch_entity.dart';
 import 'home_formatters.dart';
@@ -22,6 +23,7 @@ class SingleBranchCard extends StatelessWidget {
     final colors = context.colors;
     final radii = context.radii;
     final textTheme = context.textTheme;
+    final l10n = context.l10n;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,7 +32,7 @@ class SingleBranchCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Our Location',
+              l10n.ourLocation,
               style: textTheme.titleMedium?.copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -38,7 +40,7 @@ class SingleBranchCard extends StatelessWidget {
               ),
             ),
             Text(
-              '${branch.distanceLabel} away',
+              l10n.distanceAway(branch.distanceLabel),
               style: textTheme.bodySmall?.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -206,7 +208,7 @@ class SingleBranchCard extends StatelessWidget {
                           borderRadius: radii.buttonBorderRadius,
                         ),
                         child: Text(
-                          'Open Menu',
+                          l10n.openMenu,
                           style: textTheme.labelLarge?.copyWith(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -230,7 +232,7 @@ class SingleBranchCard extends StatelessWidget {
                           border: Border.all(color: colors.border),
                         ),
                         child: Text(
-                          'Directions',
+                          l10n.directions,
                           style: textTheme.labelLarge?.copyWith(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

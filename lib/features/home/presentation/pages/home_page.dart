@@ -3,11 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/session/app_session_cubit.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../flavors/partner_config.dart';
 import '../../../menu/presentation/cubit/menu_cubit.dart';
 import '../../domain/entities/active_order_summary.dart';
 import '../../domain/entities/branch_entity.dart';
@@ -42,7 +43,7 @@ class _HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final config = sl<PartnerConfig>();
+    final config = sl<AppConfig>();
     final colors = context.colors;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isAuthenticated =
@@ -97,7 +98,7 @@ class _HomeView extends StatelessWidget {
 
   Widget _buildBody(
     BuildContext context, {
-    required PartnerConfig config,
+    required AppConfig config,
     required HomeState state,
     required bool isAuthenticated,
   }) {
@@ -129,7 +130,7 @@ class _HomeView extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              state.failure?.message ?? 'Unable to load home overview.',
+              state.failure?.message ?? context.l10n.unableToLoadHome,
               textAlign: TextAlign.center,
               style: textTheme.bodyMedium?.copyWith(color: colors.textPrimary),
             ),
@@ -147,7 +148,7 @@ class _HomeView extends StatelessWidget {
                   borderRadius: radii.buttonBorderRadius,
                 ),
                 child: Text(
-                  'Retry',
+                  context.l10n.retry,
                   style: textTheme.labelLarge?.copyWith(
                     color: colors.onPrimary,
                     fontWeight: FontWeight.w700,
@@ -228,7 +229,7 @@ class _LoadedHomeContent extends StatelessWidget {
     required this.onDirectionsTap,
   });
 
-  final PartnerConfig config;
+  final AppConfig config;
   final HomeOverview overview;
   final bool isAuthenticated;
   final VoidCallback onOpenQr;

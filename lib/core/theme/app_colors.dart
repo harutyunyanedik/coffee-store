@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../flavors/partner_palette.dart';
-
-/// ThemeExtension exposing the partner's 6 base colors and all secondary
-/// shades derived strictly via opacity multipliers.
+/// ThemeExtension exposing the 6 base colors for Light and Dark modes and all
+/// secondary shades derived strictly via opacity multipliers.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
@@ -15,18 +13,27 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.onPrimary,
   });
 
-  factory AppColors.fromPalette(PartnerPalette palette) {
-    return AppColors(
-      primary: palette.primary,
-      accent: palette.accent,
-      background: palette.background,
-      surface: palette.surface,
-      onSurface: palette.onSurface,
-      onPrimary: palette.onPrimary,
-    );
-  }
+  /// Warm Oat Cream light palette.
+  static const AppColors light = AppColors(
+    primary: Color(0xFFA15E17),
+    accent: Color(0xFFB84A24),
+    background: Color(0xFFF7F3ED),
+    surface: Color(0xFFFFFFFF),
+    onSurface: Color(0xFF1C1917),
+    onPrimary: Color(0xFFFFFFFF),
+  );
 
-  // ── 6 Partner Base Colors ──────────────────────────────────────────────────
+  /// Espresso Charcoal dark palette.
+  static const AppColors dark = AppColors(
+    primary: Color(0xFFD99B52),
+    accent: Color(0xFFC85A32),
+    background: Color(0xFF111010),
+    surface: Color(0xFF1C1A19),
+    onSurface: Color(0xFFF5F2EE),
+    onPrimary: Color(0xFF111010),
+  );
+
+  // ── 6 Base Colors ──────────────────────────────────────────────────────────
   final Color primary;
   final Color accent;
   final Color background;
@@ -71,7 +78,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// background @ 90%: translucent sticky bottom/top bar.
   Color get barTranslucent => background.withValues(alpha: 0.90);
 
-  // ── Fixed Platform Status Colors (shared across all partners) ─────────────
+  // ── Fixed Platform Status Colors (shared across Light & Dark) ─────────────
   static const Color statusSuccess = Color(0xFF2E7D5B);
   static const Color statusWarning = Color(0xFFD97706);
   static const Color statusDanger = Color(0xFFC53B3B);

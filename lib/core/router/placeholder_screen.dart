@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../flavors/partner_config.dart';
+import '../config/app_config.dart';
 import '../di/service_locator.dart';
 import '../theme/app_theme.dart';
 
@@ -17,7 +17,7 @@ class PlaceholderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final config = sl<PartnerConfig>();
+    final config = sl<AppConfig>();
     final colors = context.colors;
     final radii = context.radii;
     final textTheme = context.textTheme;

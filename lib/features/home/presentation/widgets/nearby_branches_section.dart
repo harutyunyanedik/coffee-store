@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/branch_entity.dart';
 import 'home_formatters.dart';
@@ -24,6 +25,7 @@ class NearbyBranchesSection extends StatelessWidget {
     final colors = context.colors;
     final radii = context.radii;
     final textTheme = context.textTheme;
+    final l10n = context.l10n;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,21 +33,25 @@ class NearbyBranchesSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Nearby Branches',
-              style: textTheme.titleMedium?.copyWith(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: colors.textPrimary,
+            Flexible(
+              child: Text(
+                l10n.nearbyBranches,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.titleMedium?.copyWith(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: colors.textPrimary,
+                ),
               ),
             ),
+            const SizedBox(width: 8),
             GestureDetector(
               onTap: onSeeAllTap,
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  'See all ($totalBranchCount) →',
+                  l10n.seeAllBranches(totalBranchCount),
                   style: textTheme.labelMedium?.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -175,7 +181,7 @@ class NearbyBranchesSection extends StatelessWidget {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                'Menu →',
+                                l10n.branchMenuCta,
                                 style: textTheme.labelSmall?.copyWith(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w600,

@@ -3,15 +3,15 @@ import 'package:coffee_store/core/di/service_locator.dart';
 import 'package:coffee_store/core/network/token_storage.dart';
 import 'package:coffee_store/core/session/app_session_cubit.dart';
 import 'package:coffee_store/core/session/app_session_state.dart';
+import 'package:coffee_store/core/session/theme_mode_storage.dart';
 import 'package:coffee_store/features/splash/domain/entities/startup_check_result.dart';
 import 'package:coffee_store/features/splash/domain/repositories/splash_repository.dart';
 import 'package:coffee_store/features/splash/presentation/widgets/splash_brew_emblem.dart';
 import 'package:coffee_store/features/splash/presentation/widgets/splash_pulse_dots.dart';
-import 'package:coffee_store/flavors/configs/coffee_86_config.dart';
-import 'package:coffee_store/flavors/configs/sport_cafe_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeSplashRepository implements SplashRepository {
   _FakeSplashRepository(this.result);
@@ -27,24 +27,30 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   tearDown(() async {
     await sl.reset();
   });
 
-  group('00 · Splash white-label screen', () {
-    testWidgets('Coffee 86 flavor renders dark splash and transitions to Home',
+  group('00 · Splash Light & Dark screens', () {
+    testWidgets('Splash renders Dark mode (#111010) and transitions to Home',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
+        themeModeStorageOverride: InMemoryThemeModeStorage(
+          initialThemeMode: ThemeMode.dark,
+        ),
         splashMinimumDuration: const Duration(milliseconds: 100),
         autoInitializeSession: false,
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pump();
 
-      expect(find.text('Coffee 86'), findsOneWidget);
+      expect(find.text('Coffee Store'), findsOneWidget);
       expect(find.text('SPECIALTY COFFEE · YEREVAN'), findsOneWidget);
       expect(find.text('Brewing your experience...'), findsOneWidget);
       expect(find.byType(SplashBrewEmblem), findsOneWidget);
@@ -60,37 +66,38 @@ void main() {
       expect(sl<AppSessionCubit>().state.authStatus, AuthStatus.guest);
     });
 
-    testWidgets('Sport Cafe flavor renders light splash and transitions to Home',
+    testWidgets('Splash renders Light mode (#F7F3ED) and transitions to Home',
         (tester) async {
       await configureDependencies(
-        sportCafeConfig,
         tokenStorageOverride: InMemoryTokenStorage(),
+        themeModeStorageOverride: InMemoryThemeModeStorage(
+          initialThemeMode: ThemeMode.light,
+        ),
         splashMinimumDuration: const Duration(milliseconds: 100),
         autoInitializeSession: false,
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: sportCafeConfig));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pump();
 
-      expect(find.text('Sport Cafe'), findsOneWidget);
-      expect(find.text('FRESH FUEL · YEREVAN'), findsOneWidget);
+      expect(find.text('Coffee Store'), findsOneWidget);
+      expect(find.text('SPECIALTY COFFEE · YEREVAN'), findsOneWidget);
       expect(find.text('Brewing your experience...'), findsOneWidget);
       expect(find.byType(SplashBrewEmblem), findsOneWidget);
       expect(find.byType(SplashPulseDots), findsOneWidget);
 
       final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
-      expect(scaffold.backgroundColor, const Color(0xFFF5F7F6));
+      expect(scaffold.backgroundColor, const Color(0xFFF7F3ED));
 
       await tester.pump(const Duration(milliseconds: 110));
       await tester.pumpAndSettle();
 
-      expect(find.text('Our Location'), findsOneWidget);
+      expect(find.text('Nearby Branches'), findsOneWidget);
     });
 
     testWidgets('country restriction transitions from Splash to R01',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
         splashRepositoryOverride:
             _FakeSplashRepository(const StartupCountryRestricted()),
@@ -98,9 +105,9 @@ void main() {
         autoInitializeSession: false,
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pump();
-      expect(find.text('Coffee 86'), findsOneWidget);
+      expect(find.text('Coffee Store'), findsOneWidget);
 
       await tester.pump(const Duration(milliseconds: 60));
       await tester.pumpAndSettle();
@@ -110,7 +117,6 @@ void main() {
     testWidgets('app unavailable transitions from Splash to R02',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(),
         splashRepositoryOverride:
             _FakeSplashRepository(const StartupAppUnavailable()),
@@ -118,9 +124,9 @@ void main() {
         autoInitializeSession: false,
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pump();
-      expect(find.text('Coffee 86'), findsOneWidget);
+      expect(find.text('Coffee Store'), findsOneWidget);
 
       await tester.pump(const Duration(milliseconds: 60));
       await tester.pumpAndSettle();
@@ -130,7 +136,6 @@ void main() {
     testWidgets('authenticated token transitions to Home as authenticated',
         (tester) async {
       await configureDependencies(
-        coffee86Config,
         tokenStorageOverride: InMemoryTokenStorage(
           accessToken: 'valid_token',
           refreshToken: 'valid_refresh',
@@ -139,9 +144,9 @@ void main() {
         autoInitializeSession: false,
       );
 
-      await tester.pumpWidget(const CoffeeStoreApp(config: coffee86Config));
+      await tester.pumpWidget(const CoffeeStoreApp());
       await tester.pump();
-      expect(find.text('Coffee 86'), findsOneWidget);
+      expect(find.text('Coffee Store'), findsOneWidget);
 
       await tester.pump(const Duration(milliseconds: 60));
       await tester.pumpAndSettle();

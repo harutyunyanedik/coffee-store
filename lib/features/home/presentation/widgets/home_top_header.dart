@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/config/app_config.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../flavors/partner_config.dart';
 
 /// Top brand header matching `01A`/`01C`: partner emblem + name on left,
 /// notification button (authenticated) or Sign in pill (guest) on right.
@@ -15,7 +16,7 @@ class HomeTopHeader extends StatelessWidget {
     super.key,
   });
 
-  final PartnerConfig config;
+  final AppConfig config;
   final bool isAuthenticated;
   final int unreadNotificationsCount;
   final VoidCallback onNotificationTap;
@@ -127,7 +128,7 @@ class HomeTopHeader extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'Sign in',
+                    context.l10n.homeSignIn,
                     style: textTheme.labelMedium?.copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,

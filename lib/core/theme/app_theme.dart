@@ -1,24 +1,27 @@
 import 'package:flutter/material.dart';
 
-import '../../flavors/partner_config.dart';
 import 'app_colors.dart';
 import 'app_radii.dart';
 import 'app_typography.dart';
 
-/// Builds the single partner ThemeData for a compiled flavor.
-///
-/// The app intentionally has no runtime light/dark mode toggle: every flavor
-/// provides one fixed theme driven by its 6 base colors and opacity rules.
+/// Builds Light and Dark [ThemeData] for the Coffee Store app.
 abstract final class AppTheme {
-  static ThemeData build(PartnerConfig config) {
-    final colors = AppColors.fromPalette(config.palette);
-    final radii = AppRadii.fromConfig(config);
-    final brightness = config.palette.brightness;
-    final textTheme = AppTypography.buildTextTheme(
-      displayFontFamily: config.displayFontFamily,
-      bodyFontFamily: config.bodyFontFamily,
-      colors: colors,
-    );
+  static ThemeData light() => _build(
+        brightness: Brightness.light,
+        colors: AppColors.light,
+      );
+
+  static ThemeData dark() => _build(
+        brightness: Brightness.dark,
+        colors: AppColors.dark,
+      );
+
+  static ThemeData _build({
+    required Brightness brightness,
+    required AppColors colors,
+  }) {
+    const radii = AppRadii.standard;
+    final textTheme = AppTypography.buildTextTheme(colors: colors);
 
     final colorScheme = ColorScheme(
       brightness: brightness,
@@ -103,7 +106,7 @@ abstract final class AppTheme {
   }
 }
 
-/// Ergonomic accessors for partner theme tokens inside widgets.
+/// Ergonomic accessors for theme tokens inside widgets.
 extension AppThemeContextX on BuildContext {
   AppColors get colors => Theme.of(this).extension<AppColors>()!;
   AppRadii get radii => Theme.of(this).extension<AppRadii>()!;

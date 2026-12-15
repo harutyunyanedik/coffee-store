@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/menu/presentation/pages/checkout_page.dart';
 import '../../features/menu/presentation/pages/menu_page.dart';
+import '../../features/more/presentation/pages/more_page.dart';
+import '../../features/more/presentation/pages/payment_methods_page.dart';
+import '../../features/more/presentation/pages/profile_details_page.dart';
+import '../../features/qr/presentation/pages/qr_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import '../session/app_session_cubit.dart';
 import '../session/app_session_state.dart';
@@ -78,16 +82,17 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.profile,
-          builder: (context, state) => const PlaceholderScreen(
-            title: '05C · Profile Details',
-            routePath: AppRoutes.profile,
-          ),
+          builder: (context, state) => const ProfileDetailsPage(),
         ),
         GoRoute(
           path: AppRoutes.paymentMethods,
-          builder: (context, state) => const PlaceholderScreen(
-            title: '05D · Payment Methods',
-            routePath: AppRoutes.paymentMethods,
+          builder: (context, state) => const PaymentMethodsPage(),
+        ),
+        GoRoute(
+          path: AppRoutes.qr,
+          pageBuilder: (context, state) => _slideUpTransitionPage(
+            state: state,
+            child: const QrPage(),
           ),
         ),
         StatefulShellRoute.indexedStack(
@@ -115,18 +120,6 @@ class AppRouter {
               ],
             ),
             StatefulShellBranch(
-              navigatorKey: _qrKey,
-              routes: [
-                GoRoute(
-                  path: AppRoutes.qr,
-                  builder: (context, state) => const PlaceholderScreen(
-                    title: '03 · My Bonus QR',
-                    routePath: AppRoutes.qr,
-                  ),
-                ),
-              ],
-            ),
-            StatefulShellBranch(
               navigatorKey: _ordersKey,
               routes: [
                 GoRoute(
@@ -143,10 +136,7 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.more,
-                  builder: (context, state) => const PlaceholderScreen(
-                    title: '05 · More',
-                    routePath: AppRoutes.more,
-                  ),
+                  builder: (context, state) => const MorePage(),
                 ),
               ],
             ),
@@ -167,9 +157,6 @@ class AppRouter {
   );
   final GlobalKey<NavigatorState> _menuKey = GlobalKey<NavigatorState>(
     debugLabel: 'menuBranch',
-  );
-  final GlobalKey<NavigatorState> _qrKey = GlobalKey<NavigatorState>(
-    debugLabel: 'qrBranch',
   );
   final GlobalKey<NavigatorState> _ordersKey = GlobalKey<NavigatorState>(
     debugLabel: 'ordersBranch',
@@ -210,6 +197,34 @@ class AppRouter {
         }
         return null;
     }
+  }
+
+  static CustomTransitionPage<void> _slideUpTransitionPage({
+    required GoRouterState state,
+    required Widget child,
+  }) {
+    return CustomTransitionPage<void>(
+      key: state.pageKey,
+      transitionDuration: const Duration(milliseconds: 320),
+      reverseTransitionDuration: const Duration(milliseconds: 280),
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final offsetAnimation = Tween<Offset>(
+          begin: const Offset(0, 1),
+          end: Offset.zero,
+        ).animate(
+          CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
+          ),
+        );
+        return SlideTransition(
+          position: offsetAnimation,
+          child: child,
+        );
+      },
+    );
   }
 
   static CustomTransitionPage<void> _fadeTransitionPage({

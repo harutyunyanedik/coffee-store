@@ -1,6 +1,5 @@
-import 'dart:ui';
-
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 
 /// Application startup gate controlling launch & regional availability routes.
 enum AppStartupStatus {
@@ -21,11 +20,13 @@ class AppSessionState extends Equatable {
     required this.startupStatus,
     required this.authStatus,
     required this.locale,
+    this.themeMode = ThemeMode.system,
   });
 
   final AppStartupStatus startupStatus;
   final AuthStatus authStatus;
   final Locale locale;
+  final ThemeMode themeMode;
 
   bool get isAuthenticated => authStatus == AuthStatus.authenticated;
 
@@ -33,14 +34,16 @@ class AppSessionState extends Equatable {
     AppStartupStatus? startupStatus,
     AuthStatus? authStatus,
     Locale? locale,
+    ThemeMode? themeMode,
   }) {
     return AppSessionState(
       startupStatus: startupStatus ?? this.startupStatus,
       authStatus: authStatus ?? this.authStatus,
       locale: locale ?? this.locale,
+      themeMode: themeMode ?? this.themeMode,
     );
   }
 
   @override
-  List<Object?> get props => [startupStatus, authStatus, locale];
+  List<Object?> get props => [startupStatus, authStatus, locale, themeMode];
 }

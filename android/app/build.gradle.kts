@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "com.example.coffee_store"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -28,21 +28,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-    }
-
-    flavorDimensions += "partner"
-
-    productFlavors {
-        create("coffee86") {
-            dimension = "partner"
-            applicationIdSuffix = ".coffee86"
-            resValue("string", "app_name", "Coffee 86")
-        }
-        create("sportCafe") {
-            dimension = "partner"
-            applicationIdSuffix = ".sportcafe"
-            resValue("string", "app_name", "Sport Cafe")
-        }
+        resValue("string", "app_name", "Coffee Store")
     }
 
     buildTypes {

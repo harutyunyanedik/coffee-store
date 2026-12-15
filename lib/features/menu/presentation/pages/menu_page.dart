@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../home/presentation/widgets/home_formatters.dart';
@@ -209,7 +210,7 @@ class _MenuViewState extends State<_MenuView> {
         child: Column(
           children: [
             Text(
-              state.failure?.message ?? 'Unable to load menu.',
+              state.failure?.message ?? context.l10n.unableToLoadMenu,
               textAlign: TextAlign.center,
               style: textTheme.bodyMedium?.copyWith(
                 color: context.colors.textPrimary,
@@ -229,7 +230,7 @@ class _MenuViewState extends State<_MenuView> {
                   borderRadius: context.radii.buttonBorderRadius,
                 ),
                 child: Text(
-                  'Retry',
+                  context.l10n.retry,
                   style: textTheme.labelLarge?.copyWith(
                     color: context.colors.onPrimary,
                     fontWeight: FontWeight.w700,
@@ -350,7 +351,7 @@ class _MenuViewState extends State<_MenuView> {
               border: Border.all(color: context.colors.border),
             ),
             child: Text(
-              'No drinks match your search.',
+              context.l10n.menuSearchEmpty,
               textAlign: TextAlign.center,
               style: textTheme.bodyMedium?.copyWith(
                 color: context.colors.textSecondary,

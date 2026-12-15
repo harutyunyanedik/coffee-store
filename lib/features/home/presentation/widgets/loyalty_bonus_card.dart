@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/loyalty_summary.dart';
 import 'home_formatters.dart';
@@ -20,6 +21,7 @@ class LoyaltyBonusCard extends StatelessWidget {
     final colors = context.colors;
     final radii = context.radii;
     final textTheme = context.textTheme;
+    final l10n = context.l10n;
 
     return Container(
       width: double.infinity,
@@ -45,7 +47,7 @@ class LoyaltyBonusCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'MY BONUSES',
+                l10n.myBonusesLabel,
                 style: textTheme.labelSmall?.copyWith(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -66,7 +68,7 @@ class LoyaltyBonusCard extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  '${loyalty.cashbackPercent}% Cashback',
+                  l10n.cashbackBadge(loyalty.cashbackPercent),
                   style: textTheme.labelSmall?.copyWith(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -93,7 +95,7 @@ class LoyaltyBonusCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'pts',
+                l10n.pointsUnit,
                 style: textTheme.titleMedium?.copyWith(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -104,7 +106,7 @@ class LoyaltyBonusCard extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           Text(
-            'Scan your QR at checkout to collect & spend bonuses',
+            l10n.scanQrSubtitle,
             style: textTheme.bodySmall?.copyWith(
               fontSize: 12,
               height: 16 / 12,
@@ -121,7 +123,7 @@ class LoyaltyBonusCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${loyalty.qrVisits} QR visits',
+                    l10n.qrVisitsLabel(loyalty.qrVisits),
                     style: textTheme.labelMedium?.copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -130,7 +132,7 @@ class LoyaltyBonusCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 1),
                   Text(
-                    loyalty.conversionRateLabel,
+                    l10n.conversionRateText(loyalty.conversionRateLabel),
                     style: textTheme.bodySmall?.copyWith(
                       fontSize: 11,
                       color: colors.textSecondary,
@@ -160,7 +162,7 @@ class LoyaltyBonusCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'Open QR',
+                        l10n.openQr,
                         style: textTheme.labelLarge?.copyWith(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,

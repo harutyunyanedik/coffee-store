@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/config/app_config.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../flavors/partner_config.dart';
 import '../../domain/entities/loyalty_summary.dart';
 
 /// Guest-mode bonus card prompting sign-in (`01C · Home (Guest)`).
@@ -13,7 +14,7 @@ class GuestBonusCard extends StatelessWidget {
     super.key,
   });
 
-  final PartnerConfig config;
+  final AppConfig config;
   final LoyaltySummary loyalty;
   final VoidCallback onSignInTap;
 
@@ -22,6 +23,7 @@ class GuestBonusCard extends StatelessWidget {
     final colors = context.colors;
     final radii = context.radii;
     final textTheme = context.textTheme;
+    final l10n = context.l10n;
 
     return Container(
       width: double.infinity,
@@ -48,7 +50,7 @@ class GuestBonusCard extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  '${config.appName.toUpperCase()} BONUSES',
+                  l10n.partnerBonusesLabel(config.appName),
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.labelSmall?.copyWith(
                     fontSize: 11,
@@ -72,7 +74,7 @@ class GuestBonusCard extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  '${loyalty.cashbackPercent}% Cashback',
+                  l10n.cashbackBadge(loyalty.cashbackPercent),
                   style: textTheme.labelSmall?.copyWith(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -85,7 +87,7 @@ class GuestBonusCard extends StatelessWidget {
           ),
           const SizedBox(height: 11),
           Text(
-            'Earn Bonuses on Every Cup',
+            l10n.earnBonusesTitle,
             style: textTheme.displaySmall?.copyWith(
               fontSize: 21,
               fontWeight: FontWeight.w700,
@@ -95,7 +97,7 @@ class GuestBonusCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Sign in to unlock your personal QR code and collect bonuses with every purchase.',
+            l10n.earnBonusesSubtitle,
             style: textTheme.bodySmall?.copyWith(
               fontSize: 12,
               height: 17 / 12,
@@ -119,7 +121,7 @@ class GuestBonusCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Sign In / Join',
+                    l10n.signInOrJoin,
                     style: textTheme.labelLarge?.copyWith(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,

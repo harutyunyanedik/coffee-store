@@ -2,9 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../../flavors/partner_config.dart';
-
-/// ThemeExtension holding partner-specific corner radii.
+/// ThemeExtension holding unified corner radii tokens.
 @immutable
 class AppRadii extends ThemeExtension<AppRadii> {
   const AppRadii({
@@ -13,13 +11,11 @@ class AppRadii extends ThemeExtension<AppRadii> {
     required this.chip,
   });
 
-  factory AppRadii.fromConfig(PartnerConfig config) {
-    return AppRadii(
-      card: config.cardRadius,
-      button: config.buttonRadius,
-      chip: config.chipRadius,
-    );
-  }
+  static const AppRadii standard = AppRadii(
+    card: 16,
+    button: 999,
+    chip: 999,
+  );
 
   final double card;
   final double button;

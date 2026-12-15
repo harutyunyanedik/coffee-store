@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/app_localizations.dart';
+import '../router/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
@@ -15,18 +17,39 @@ class AppShellScaffold extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
-  static const _items = [
-    _NavItem(icon: Icons.home_outlined, activeIcon: Icons.home_rounded, label: 'Home'),
-    _NavItem(icon: Icons.coffee_outlined, activeIcon: Icons.coffee_rounded, label: 'Menu'),
-    _NavItem(icon: Icons.qr_code_2_rounded, activeIcon: Icons.qr_code_2_rounded, label: 'QR'),
-    _NavItem(icon: Icons.receipt_long_outlined, activeIcon: Icons.receipt_long_rounded, label: 'Orders'),
-    _NavItem(icon: Icons.more_horiz_rounded, activeIcon: Icons.more_horiz_rounded, label: 'More'),
-  ];
+  static List<_NavItem> _localizedItems(AppLocalizations l10n) => [
+        _NavItem(
+          icon: Icons.home_outlined,
+          activeIcon: Icons.home_rounded,
+          label: l10n.navHome,
+        ),
+        _NavItem(
+          icon: Icons.coffee_outlined,
+          activeIcon: Icons.coffee_rounded,
+          label: l10n.navMenu,
+        ),
+        _NavItem(
+          icon: Icons.qr_code_2_rounded,
+          activeIcon: Icons.qr_code_2_rounded,
+          label: l10n.navQr,
+        ),
+        _NavItem(
+          icon: Icons.receipt_long_outlined,
+          activeIcon: Icons.receipt_long_rounded,
+          label: l10n.navOrders,
+        ),
+        _NavItem(
+          icon: Icons.more_horiz_rounded,
+          activeIcon: Icons.more_horiz_rounded,
+          label: l10n.navMore,
+        ),
+      ];
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = context.textTheme;
+    final items = _localizedItems(context.l10n);
     final currentIndex = navigationShell.currentIndex;
 
     return Scaffold(
@@ -80,27 +103,31 @@ class AppShellScaffold extends StatelessWidget {
                       child: Row(
                         children: [
                           _buildTab(
-                            index: 0,
+                            item: items[0],
+                            branchIndex: 0,
                             isSelected: currentIndex == 0,
                             colors: colors,
                             textTheme: textTheme,
                           ),
                           _buildTab(
-                            index: 1,
+                            item: items[1],
+                            branchIndex: 1,
                             isSelected: currentIndex == 1,
                             colors: colors,
                             textTheme: textTheme,
                           ),
                           const SizedBox(width: 64),
                           _buildTab(
-                            index: 3,
-                            isSelected: currentIndex == 3,
+                            item: items[3],
+                            branchIndex: 2,
+                            isSelected: currentIndex == 2,
                             colors: colors,
                             textTheme: textTheme,
                           ),
                           _buildTab(
-                            index: 4,
-                            isSelected: currentIndex == 4,
+                            item: items[4],
+                            branchIndex: 3,
+                            isSelected: currentIndex == 3,
                             colors: colors,
                             textTheme: textTheme,
                           ),
@@ -113,7 +140,7 @@ class AppShellScaffold extends StatelessWidget {
               Positioned(
                 top: -11,
                 child: GestureDetector(
-                  onTap: () => _onTap(2),
+                  onTap: () => context.push(AppRoutes.qr),
                   behavior: HitTestBehavior.opaque,
                   child: Container(
                     width: 60,
@@ -134,10 +161,13 @@ class AppShellScaffold extends StatelessWidget {
                       ],
                     ),
                     alignment: Alignment.center,
-                    child: Icon(
-                      _items[2].activeIcon,
-                      color: colors.onPrimary,
-                      size: 24,
+                    child: Semantics(
+                      label: items[2].label,
+                      child: Icon(
+                        items[2].activeIcon,
+                        color: colors.onPrimary,
+                        size: 24,
+                      ),
                     ),
                   ),
                 ),
@@ -150,17 +180,17 @@ class AppShellScaffold extends StatelessWidget {
   }
 
   Widget _buildTab({
-    required int index,
+    required _NavItem item,
+    required int branchIndex,
     required bool isSelected,
     required AppColors colors,
     required TextTheme textTheme,
   }) {
-    final item = _items[index];
     final inactiveColor = colors.onSurface.withValues(alpha: 0.58);
 
     return Expanded(
       child: GestureDetector(
-        onTap: () => _onTap(index),
+        onTap: () => _onTap(branchIndex),
         behavior: HitTestBehavior.opaque,
         child: Container(
           height: 54,
@@ -191,13 +221,21 @@ class AppShellScaffold extends StatelessWidget {
                 color: isSelected ? colors.primary : inactiveColor,
               ),
               const SizedBox(height: 3),
-              Text(
-                item.label,
-                style: textTheme.labelSmall?.copyWith(
-                  fontSize: 10.5,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  letterSpacing: 0,
-                  color: isSelected ? colors.primary : inactiveColor,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    item.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.labelSmall?.copyWith(
+                      fontSize: 10.5,
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                      letterSpacing: 0,
+                      color: isSelected ? colors.primary : inactiveColor,
+                    ),
+                  ),
                 ),
               ),
             ],

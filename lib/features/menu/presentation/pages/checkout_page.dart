@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -131,12 +132,12 @@ class _CheckoutView extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                'Your cart is empty',
+                                context.l10n.emptyCartTitle,
                                 style: textTheme.titleLarge,
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'Add drinks from the menu to place a pickup order.',
+                                context.l10n.emptyCartSubtitle,
                                 textAlign: TextAlign.center,
                                 style: textTheme.bodySmall,
                               ),
@@ -154,7 +155,7 @@ class _CheckoutView extends StatelessWidget {
                                     borderRadius: radii.buttonBorderRadius,
                                   ),
                                   child: Text(
-                                    'Browse Menu',
+                                    context.l10n.browseMenu,
                                     style: textTheme.labelLarge?.copyWith(
                                       color: colors.onPrimary,
                                       fontWeight: FontWeight.w700,
